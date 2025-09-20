@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Favicon: Sky Blue Play Button -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/727/727245.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/svg+xml" href="https://api.iconify.design/mdi:play-circle.svg?color=%2300bfff">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aniflix</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #e5e7eb;
+            overflow-x: hidden;
+        }
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-black bg-opacity-70 backdrop-blur-md px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-8">
+            <h1 class="text-3xl font-bold text-sky-400">ANIFLIX</h1>
+            <nav class="hidden md:flex space-x-6 text-gray-300">
+                <a href="#trending" class="hover:text-sky-400 transition-colors duration-200">Trending Now</a>
+                <a href="#recent" class="hover:text-sky-400 transition-colors duration-200">Recently Added</a>
+                <a href="#popular" class="hover:text-sky-400 transition-colors duration-200">Popular Anime</a>
+            </nav>
+        </div>
+        <div class="flex items-center space-x-4">
+            <div class="relative">
+                <button id="search-btn" class="focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white cursor-pointer hover:text-sky-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </button>
+                <input id="search-box" type="text" placeholder="Search anime..." class="absolute right-0 top-1/2 -translate-y-1/2 w-0 opacity-0 px-4 py-2 rounded-lg bg-[#23272f] text-white border border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400 transition-all duration-300 z-50" style="pointer-events:none;" />
+                <div id="search-result" class="absolute right-0 mt-2 w-56 bg-[#18181b] text-white rounded-lg shadow-lg border border-sky-400 p-4 text-center hidden z-50"></div>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-gray-600 cursor-pointer"></div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="banner-slideshow" class="w-full h-[60vh] md:h-[80vh] bg-cover bg-center flex items-end relative transition-all duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black"></div>
+        <div class="z-10 p-6 md:p-12 space-y-4">
+            <h2 id="banner-title" class="text-3xl md:text-5xl font-bold">Featured Anime Title</h2>
+            <p id="banner-desc" class="text-sm md:text-lg max-w-lg text-gray-300">A captivating story of heroes, magic, and a quest to save the world from an ancient evil. Filled with thrilling action and emotional depth.</p>
+            <button class="bg-sky-400 text-white px-6 py-3 rounded-lg font-bold hover:bg-sky-500 transition-colors duration-200">
+                Play Now
+            </button>
+        </div>
+        <button id="banner-prev" class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/40 text-white rounded-full p-2 hover:bg-sky-400 hover:text-black transition z-20"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button>
+        <button id="banner-next" class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/40 text-white rounded-full p-2 hover:bg-sky-400 hover:text-black transition z-20"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg></button>
+    </section>
+
+    <!-- Content Rows -->
+    <main class="p-6 md:p-12 space-y-12">
+    <!-- Trending Now -->
+    <div id="trending">
+            <h3 class="text-xl md:text-2xl font-bold mb-4">Trending Now</h3>
+            <div class="grid grid-flow-col gap-4 overflow-x-auto scroll-container">
+                <!-- Jujutsu Kaisen -->
+                <div class="w-40 md:w-56 h-64 rounded-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-transform duration-200 group relative">
+                    <img class="w-full h-full object-cover" src="https://i.pinimg.com/736x/51/4e/cf/514ecf179dfa464ea94054b695bfd45d.jpg" alt="Jujutsu Kaisen">
+                    <div class="absolute bottom-0 left-0 w-full bg-black/80 text-white text-center font-semibold py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Jujutsu Kaisen</div>
+                </div>
+                <!-- Chainsaw Man -->
+                <div class="w-40 md:w-56 h-64 rounded-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-transform duration-200 group relative">
+                    <img class="w-full h-full object-cover" src="https://cdn.myanimelist.net/images/anime/1806/126216.jpg" alt="Chainsaw Man">
+                    <div class="absolute bottom-0 left-0 w-full bg-black/80 text-white text-center font-semibold py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Chainsaw Man</div>
+                </div>
+                <!-- Spy x Family -->
+                <div class="w-40 md:w-56 h-64 rounded-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-transform duration-200 group relative">
+                    <img class="w-full h-full object-cover" src="https://i.pinimg.com/736x/6f/4c/fb/6f4cfb4d2b080e72b02226fc868b1681.jpg" alt="Spy x Family">
+                    <div class="absolute bottom-0 left-0 w-full bg-black/80 text-white text-center font-semibold py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Spy x Family</div>
+                </div>
+                <!-- Solo Leveling -->
+                <div class="w-40 md:w-56 h-64 rounded-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-transform duration-200 group relative">
+                    <img class="w-full h-full object-cover" src="https://i.pinimg.com/736x/e6/c1/53/e6c153d4b150ba3397da214714a5e022.jpg" alt="Solo Leveling">
+                    <div class="absolute bottom-0 left-0 w-full bg-black/80 text-white text-center font-semibold py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Solo Leveling</div>
+                </div>
+                <!-- Frieren: Beyond Journey's End -->
+                <div class="w-40 md:w-56 h-64 rounded-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-transform duration-200 group relative">
+                    <img class="w-full h-full object-cover" src="https://cdn.myanimelist.net/images/anime/1015/138006.jpg" alt="Frieren: Beyond Journey's End">
+                    <div class="absolute bottom-0 left-0 w-full bg-black/80 text-white text-center font-semibold py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Frieren: Beyond Journey's End</div>
+                </div>
+                <!-- Demon Slayer: Swordsmith Village -->
+                <div class="w-40 md:w-56 h-64 rounded-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-transform duration-200 group relative">
+                    <img class="w-full h-full object-cover" src="https://i.pinimg.com/736x/f3/ce/5e/f3ce5e739f4b142fdef9fa4d45c2a472.jpg" alt="Demon Slayer: Swordsmith Village Arc">
+                    <div class="absolute bottom-0 left-0 w-full bg-black/80 text-white text-center font-semibold py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Demon Slayer: Swordsmith Village</div>
+                </div>
+            </div>
+        </div>
+        
+    <!-- Recently Added -->
+    <div id="recent">
+            <h3 class="text-xl md:text-2xl font-bold mb-4">Recently Added</h3>
+            <div class="grid grid-flow-col gap-4 overflow-x-auto scroll-container">
+                <div class="w-40 md:w-56 h-64 rounded-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-transform duration-200 group relative">
+                    <img class="w-full h-full object-cover" src="https://i.pinimg.com/736x/55/d7/9b/55d79b0273d242f95a02c24a67f4c40f.jpg" alt="Fullmetal Alchemist: Brotherhood">
+                    <div class="absolute bottom-0 left-0 w-full bg-black/80 text-white text-center font-semibold py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Fullmetal Alchemist: Brotherhood</div>
+                </div>
+                <div class="w-40 md:w-56 h-64 rounded-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-transform duration-200 group relative">
+                    <img class="w-full h-full object-cover" src="https://i.pinimg.com/736x/ed/a0/2e/eda02e653ca5f6b28c8f66217ab83837.jpg" alt="Death Note">
+                    <div class="absolute bottom-0 left-0 w-full bg-black/80 text-white text-center font-semibold py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Death Note</div>
+                </div>
+                <div class="w-40 md:w-56 h-64 rounded-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-transform duration-200 group relative">
+                    <img class="w-full h-full object-cover" src="https://cdn.myanimelist.net/images/anime/13/17405.jpg" alt="Naruto">
+                    <div class="absolute bottom-0 left-0 w-full bg-black/80 text-white text-center font-semibold py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Naruto</div>
+                </div>
+                <div class="w-40 md:w-56 h-64 rounded-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-transform duration-200 group relative">
+                    <img class="w-full h-full object-cover" src="https://i.pinimg.com/736x/11/9a/ad/119aad3c7d98b9bf795ee7b2eb753791.jpg" alt="One Piece">
+                    <div class="absolute bottom-0 left-0 w-full bg-black/80 text-white text-center font-semibold py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">One Piece</div>
+                </div>
+                <div class="w-40 md:w-56 h-64 rounded-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-transform duration-200 group relative">
+                    <img class="w-full h-full object-cover" src="https://i.pinimg.com/1200x/e9/51/3d/e9513d8fce1ca4f5a51e6954dbbc7a99.jpg" alt="My Hero Academia">
+                    <div class="absolute bottom-0 left-0 w-full bg-black/80 text-white text-center font-semibold py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">My Hero Academia</div>
+                </div>
+                <div class="w-40 md:w-56 h-64 rounded-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-transform duration-200 group relative">
+                    <img class="w-full h-full object-cover" src="https://cdn.myanimelist.net/images/anime/10/47347.jpg" alt="Attack on Titan">
+                    <div class="absolute bottom-0 left-0 w-full bg-black/80 text-white text-center font-semibold py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Attack on Titan</div>
+                </div>
+            </div>
+        </div>
+    </main>
+        <!-- Popular Anime -->
+    <div id="popular">
+            <h3 class="text-xl md:text-2xl font-bold mb-4">Popular Anime</h3>
+            <div class="grid grid-flow-col gap-4 overflow-x-auto scroll-container">
+                <div class="w-40 md:w-56 h-64 rounded-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-transform duration-200 group relative">
+                    <img class="w-full h-full object-cover" src="https://cdn.myanimelist.net/images/anime/10/47347.jpg" alt="Attack on Titan">
+                    <div class="absolute bottom-0 left-0 w-full bg-black/80 text-white text-center font-semibold py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Attack on Titan</div>
+                </div>
+                <div class="w-40 md:w-56 h-64 rounded-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-transform duration-200 group relative">
+                    <img class="w-full h-full object-cover" src="https://i.pinimg.com/1200x/e9/51/3d/e9513d8fce1ca4f5a51e6954dbbc7a99.jpg" alt="My Hero Academia">
+                    <div class="absolute bottom-0 left-0 w-full bg-black/80 text-white text-center font-semibold py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">My Hero Academia</div>
+                </div>
+                <div class="w-40 md:w-56 h-64 rounded-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-transform duration-200 group relative">
+                    <img class="w-full h-full object-cover" src="https://i.pinimg.com/736x/11/9a/ad/119aad3c7d98b9bf795ee7b2eb753791.jpg" alt="One Piece">
+                    <div class="absolute bottom-0 left-0 w-full bg-black/80 text-white text-center font-semibold py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">One Piece</div>
+                </div>
+                <div class="w-40 md:w-56 h-64 rounded-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-transform duration-200 group relative">
+                    <img class="w-full h-full object-cover" src="https://cdn.myanimelist.net/images/anime/13/17405.jpg" alt="Naruto">
+                    <div class="absolute bottom-0 left-0 w-full bg-black/80 text-white text-center font-semibold py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Naruto</div>
+                </div>
+                <div class="w-40 md:w-56 h-64 rounded-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-transform duration-200 group relative">
+                    <img class="w-full h-full object-cover" src="https://i.pinimg.com/736x/ed/a0/2e/eda02e653ca5f6b28c8f66217ab83837.jpg" alt="Death Note">
+                    <div class="absolute bottom-0 left-0 w-full bg-black/80 text-white text-center font-semibold py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Death Note</div>
+                </div>
+                <div class="w-40 md:w-56 h-64 rounded-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-transform duration-200 group relative">
+                    <img class="w-full h-full object-cover" src="https://i.pinimg.com/736x/c3/4e/d3/c34ed3ad1aa245215c4e2959cf2803f0.jpg" alt="Demon Slayer">
+                    <div class="absolute bottom-0 left-0 w-full bg-black/80 text-white text-center font-semibold py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Demon Slayer</div>
+                </div>
+            </div>
+        </div>
+    
+    <!-- Footer -->
+    <footer class="text-center py-8 text-gray-500 text-sm">
+    <script>
+    // Search box slide functionality
+    const searchBtn = document.getElementById('search-btn');
+    const searchBox = document.getElementById('search-box');
+    let searchOpen = false;
+    searchBtn.addEventListener('click', () => {
+        searchOpen = !searchOpen;
+        if (searchOpen) {
+            searchBox.style.width = '180px';
+            searchBox.style.opacity = '1';
+            searchBox.style.pointerEvents = 'auto';
+            setTimeout(() => searchBox.focus(), 200);
+        } else {
+            searchBox.style.width = '0';
+            searchBox.style.opacity = '0';
+            searchBox.style.pointerEvents = 'none';
+            searchBox.value = '';
+        }
+    });
+    // Hide search box on blur (optional)
+    searchBox.addEventListener('blur', () => {
+        searchOpen = false;
+        searchBox.style.width = '0';
+        searchBox.style.opacity = '0';
+        searchBox.style.pointerEvents = 'none';
+        searchBox.value = '';
+    });
+    // Search functionality
+    const searchResult = document.getElementById('search-result');
+    function getAllAnimeTitles() {
+        const { trending, recently, popular } = getAnimeItems();
+        // Merge all anime objects, but avoid duplicates by title
+        const all = [...trending, ...recently, ...popular];
+        const seen = new Set();
+        return all.filter(a => {
+            if (seen.has(a.title.toLowerCase())) return false;
+            seen.add(a.title.toLowerCase());
+            return true;
+        });
+    }
+    searchBox.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            const query = searchBox.value.trim().toLowerCase();
+            if (!query) return;
+            const allAnime = getAllAnimeTitles();
+            const found = allAnime.find(a => a.title.toLowerCase() === query || a.title.toLowerCase().includes(query));
+            if (found) {
+                searchResult.innerHTML = `<div class='font-bold text-sky-400 mb-1'>${found.title}</div><div class='text-sm text-gray-300 mb-2'>${found.desc}</div><button id='search-view-btn' class='mt-2 px-4 py-1 bg-sky-400 text-white rounded hover:bg-sky-500 transition'>View</button>`;
+                setTimeout(() => {
+                    const viewBtn = document.getElementById('search-view-btn');
+                    if (viewBtn) {
+                        viewBtn.addEventListener('click', () => {
+                            openAnimeModal(found);
+                            searchResult.classList.add('hidden');
+                        });
+                    }
+                }, 10);
+            } else {
+                searchResult.innerHTML = `<div class='text-red-400 font-semibold'>Result not available</div>`;
+            }
+            searchResult.classList.remove('hidden');
+        }
+    });
+    // Hide result on blur or when search closes
+    searchBox.addEventListener('blur', () => {
+        setTimeout(() => searchResult.classList.add('hidden'), 150);
+    });
+    </script>
+    <!-- Anime Popup Modal -->
+    <div id="anime-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm hidden">
+        <div class="bg-[#18181b] rounded-2xl shadow-2xl w-[98vw] max-w-3xl p-8 md:p-12 relative flex flex-col md:flex-row items-center gap-8">
+            <button id="close-anime-modal" class="absolute top-3 right-3 text-sky-400 hover:text-white text-3xl font-bold">&times;</button>
+            <img id="modal-anime-img" src="" alt="Anime Poster" class="w-72 h-[28rem] object-cover rounded-lg mb-4 shadow-lg">
+            <div class="flex-1 flex flex-col items-center md:items-start">
+                <h2 id="modal-anime-title" class="text-3xl font-bold mb-2 text-sky-400 text-center md:text-left"></h2>
+                <p id="modal-anime-desc" class="text-base text-gray-200 mb-4 text-center md:text-left"></p>
+                <p id="modal-anime-longdesc" class="text-sm text-gray-400 mb-4 text-center md:text-left"></p>
+                <div id="modal-anime-episodes" class="w-full">
+                    <h3 class="text-lg font-semibold text-sky-300 mb-2">Seasons</h3>
+                    <div id="modal-anime-season-list" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+    // Anime banner slideshow data
+    const bannerSlides = [
+        {
+            image: "https://i.pinimg.com/736x/51/4e/cf/514ecf179dfa464ea94054b695bfd45d.jpg",
+            title: "Jujutsu Kaisen",
+            desc: "A world where Cursed Spirits feed on unsuspecting humans and fragments of the legendary demon Ryomen Sukuna were lost and scattered."
+        },
+        {
+            image: "https://i.pinimg.com/736x/6f/4c/fb/6f4cfb4d2b080e72b02226fc868b1681.jpg",
+            title: "Spy x Family",
+            desc: "A spy, an assassin, and a telepath must act as a family to complete their own secret missions."
+        },
+        {
+            image: "https://i.pinimg.com/736x/e6/c1/53/e6c153d4b150ba3397da214714a5e022.jpg",
+            title: "Solo Leveling",
+            desc: "In a world where hunters fight monsters, the weakest hunter Sung Jin-Woo discovers a mysterious power."
+        },
+        {
+            image: "https://i.pinimg.com/736x/f3/ce/5e/f3ce5e739f4b142fdef9fa4d45c2a472.jpg",
+            title: "Demon Slayer: Swordsmith Village",
+            desc: "Tanjiro and his friends travel to the Swordsmith Village to face new demons and uncover secrets."
+        },
+        {
+            image: "https://i.pinimg.com/736x/ed/a0/2e/eda02e653ca5f6b28c8f66217ab83837.jpg",
+            title: "Death Note",
+            desc: "A high school student discovers a supernatural notebook that allows him to kill anyone by writing their name."
+        }
+    ];
+    // Collect all anime items and their info for modal
+    function getAnimeItems() {
+        // Trending Now
+        const trending = [
+            {
+                image: "https://i.pinimg.com/736x/51/4e/cf/514ecf179dfa464ea94054b695bfd45d.jpg",
+                title: "Jujutsu Kaisen",
+                desc: "A world where Cursed Spirits feed on unsuspecting humans and fragments of the legendary demon Ryomen Sukuna were lost and scattered.",
+                longdesc: "Yuji Itadori, a kind-hearted teenager, joins a secret organization of Jujutsu Sorcerers to eliminate powerful Cursed Spirits and save humanity. The series is known for its intense battles, unique power system, and dark supernatural themes.",
+                seasons: [
+                    { name: "Season 1", episodes: ["Ryomen Sukuna", "For Myself", "Girl of Steel", "Curse Womb Must Die", "After Rain"] },
+                    { name: "Season 2", episodes: ["Hidden Inventory", "Premature Death", "Shibuya Incident", "Thunderclap", "Transformation"] }
+                ]
+            },
+            {
+                image: "https://cdn.myanimelist.net/images/anime/1806/126216.jpg",
+                title: "Chainsaw Man",
+                desc: "Denji, a young man with a debt-ridden life, becomes Chainsaw Man after merging with his pet devil Pochita.",
+                longdesc: "Chainsaw Man follows Denji, a devil hunter, as he battles devils and navigates a brutal world. The anime is praised for its wild action, dark humor, and unpredictable story arcs.",
+                seasons: [
+                    { name: "Season 1", episodes: ["Dog & Chainsaw", "Arrival in Tokyo", "Meowy's Whereabouts", "Rescue", "Gun Devil"] }
+                ]
+            },
+            {
+                image: "https://i.pinimg.com/736x/6f/4c/fb/6f4cfb4d2b080e72b02226fc868b1681.jpg",
+                title: "Spy x Family",
+                desc: "A spy, an assassin, and a telepath must act as a family to complete their own secret missions.",
+                longdesc: "Spy x Family is a heartwarming and comedic series about a spy who must build a fake family for a mission, only to discover his wife is an assassin and his adopted daughter is a telepath. The show blends action, comedy, and family drama.",
+                seasons: [
+                    { name: "Season 1", episodes: ["Operation Strix", "Secure a Wife", "Prepare for the Interview", "The Prestigious School's Interview", "Will They Pass or Fail"] },
+                    { name: "Season 2", episodes: ["Project Apple", "The Informant's Great Romance Plan", "Nightfall", "First Fit of Jealousy", "Unwavering Path"] }
+                ]
+            },
+            {
+                image: "https://i.pinimg.com/736x/e6/c1/53/e6c153d4b150ba3397da214714a5e022.jpg",
+                title: "Solo Leveling",
+                desc: "In a world where hunters fight monsters, the weakest hunter Sung Jin-Woo discovers a mysterious power.",
+                longdesc: "Solo Leveling follows Sung Jin-Woo as he transforms from the weakest hunter to the world's strongest through mysterious powers and dangerous dungeons. The anime is known for its stunning visuals and epic progression.",
+                seasons: [
+                    { name: "Season 1", episodes: ["I'm Used to It", "If I Had One More Chance", "It's Like a Game", "I’ve Gotta Get Stronger", "A Pretty Good Deal"] }
+                ]
+            },
+            {
+                image: "https://cdn.myanimelist.net/images/anime/1015/138006.jpg",
+                title: "Frieren: Beyond Journey's End",
+                desc: "An elven mage journeys to understand humanity after the defeat of the Demon King.",
+                longdesc: "After the Demon King's defeat, Frieren, an immortal elf mage, embarks on a journey to understand her human companions and the meaning of life. The series is a reflective and emotional fantasy adventure.",
+                seasons: [
+                    { name: "Season 1", episodes: ["The Journey's End", "The Long-Lived Mage", "The Hero's Successor", "A Familiar Face", "The Passing of Time"] }
+                ]
+            },
+            {
+                image: "https://i.pinimg.com/736x/f3/ce/5e/f3ce5e739f4b142fdef9fa4d45c2a472.jpg",
+                title: "Demon Slayer: Swordsmith Village",
+                desc: "Tanjiro and his friends travel to the Swordsmith Village to face new demons and uncover secrets.",
+                longdesc: "Tanjiro Kamado and his friends visit the Swordsmith Village, where they encounter powerful new demons and uncover secrets about their swords. The arc is filled with breathtaking animation and emotional moments.",
+                seasons: [
+                    { name: "Season 1", episodes: ["Someone's Dream", "Yoriichi Type Zero", "A Sword from Over 300 Years Ago", "Thank You, Tokito", "Bright Red Sword"] }
+                ]
+            }
+        ];
+        // Recently Added
+        const recently = [
+            {
+                image: "https://i.pinimg.com/736x/55/d7/9b/55d79b0273d242f95a02c24a67f4c40f.jpg",
+                title: "Fullmetal Alchemist: Brotherhood",
+                desc: "Two brothers search for the Philosopher's Stone after an attempt to revive their deceased mother goes awry.",
+                longdesc: "Edward and Alphonse Elric use alchemy in their quest to restore their bodies after a failed ritual. The anime is celebrated for its deep story, complex characters, and philosophical themes.",
+                seasons: [
+                    { name: "Season 1", episodes: ["Fullmetal Alchemist", "The First Day", "City of Heresy", "An Alchemist's Anguish", "Rain of Sorrows"] },
+                    { name: "Season 2", episodes: ["The Arrogant Palm of a Small Human", "Created Feelings", "Separate Destinations", "The Fifth Laboratory", "The Philosopher's Stone"] }
+                ]
+            },
+            {
+                image: "https://i.pinimg.com/736x/ed/a0/2e/eda02e653ca5f6b28c8f66217ab83837.jpg",
+                title: "Death Note",
+                desc: "A high school student discovers a supernatural notebook that allows him to kill anyone by writing their name.",
+                longdesc: "Light Yagami finds the Death Note and sets out to rid the world of evil, but is pursued by the genius detective L. The series is a psychological thriller with intense mind games.",
+                seasons: [
+                    { name: "Season 1", episodes: ["Rebirth", "Confrontation", "Dealings", "Pursuit", "Tactics"] },
+                    { name: "Season 2", episodes: ["Matsuda", "Makeshift", "Impatience", "Silence", "Renewal"] }
+                ]
+            },
+            {
+                image: "https://cdn.myanimelist.net/images/anime/13/17405.jpg",
+                title: "Naruto",
+                desc: "Naruto Uzumaki, a young ninja, seeks recognition and dreams of becoming the Hokage, the village leader.",
+                longdesc: "Naruto follows the journey of a young ninja ostracized by his village, as he strives to become Hokage and earn their respect. The anime is known for its memorable characters and epic battles.",
+                seasons: [
+                    { name: "Season 1", episodes: ["Enter: Naruto Uzumaki!", "My Name is Konohamaru!", "Sasuke and Sakura: Friends or Foes?", "Pass or Fail: Survival Test", "You Failed! Kakashi's Final Decision"] },
+                    { name: "Season 2", episodes: ["The Worst Client", "The Assassin of the Mist!", "The Demon in the Snow", "A Dangerous Mission! Journey to the Land of Waves!", "The Land Where a Hero Once Lived"] }
+                ]
+            },
+            {
+                image: "https://i.pinimg.com/736x/11/9a/ad/119aad3c7d98b9bf795ee7b2eb753791.jpg",
+                title: "One Piece",
+                desc: "Monkey D. Luffy sails with his crew to find the ultimate treasure, the One Piece, and become Pirate King.",
+                longdesc: "Luffy and his Straw Hat Pirates travel the Grand Line in search of the One Piece. The anime is famous for its adventure, humor, and emotional storytelling.",
+                seasons: [
+                    { name: "East Blue", episodes: ["I’m Luffy! The Man Who’s Gonna Be King of the Pirates!", "Enter the Great Swordsman! Pirate Hunter Roronoa Zoro!", "Morgan vs. Luffy! Who’s the Mysterious Pretty Girl?", "Luffy’s Past! Enter Red-Haired Shanks!", "Fear, Mysterious Power! Pirate Clown Captain Buggy!"] },
+                    { name: "Alabasta", episodes: ["The Town of the Beginning and the End", "Sand Croc and Water Luffy!", "Pirates, The King of the Desert!", "The Battlefront of Alabasta!", "The Terrifying Banana Gators and Mr. Prince"] }
+                ]
+            },
+            {
+                image: "https://i.pinimg.com/1200x/e9/51/3d/e9513d8fce1ca4f5a51e6954dbbc7a99.jpg",
+                title: "My Hero Academia",
+                desc: "In a world where most people have superpowers, a boy without them is determined to become a hero.",
+                longdesc: "Izuku Midoriya, born without superpowers in a world where they are common, is granted a power by the world’s greatest hero and attends a prestigious hero academy. The anime is known for its inspiring story and dynamic fights.",
+                seasons: [
+                    { name: "Season 1", episodes: ["Izuku Midoriya: Origin", "What It Takes to Be a Hero", "Roaring Muscles", "Start Line", "What I Can Do for Now"] },
+                    { name: "Season 2", episodes: ["That's the Idea, Ochaco", "Roaring Sports Festival", "Strategy, Strategy, Strategy", "Cavalry Battle Finale", "The Boy Born with Everything"] }
+                ]
+            },
+            {
+                image: "https://cdn.myanimelist.net/images/anime/10/47347.jpg",
+                title: "Attack on Titan",
+                desc: "Humanity fights for survival against man-eating giants known as Titans.",
+                longdesc: "Eren Yeager and his friends join the fight against the Titans after their city is destroyed. The anime is acclaimed for its dark themes, plot twists, and action sequences.",
+                seasons: [
+                    { name: "Season 1", episodes: ["To You, in 2000 Years: The Fall of Shiganshina, Part 1", "That Day: The Fall of Shiganshina, Part 2", "A Dim Light Amid Despair: Humanity's Comeback, Part 1", "The Night of the Closing Ceremony: Humanity's Comeback, Part 2", "First Battle: The Struggle for Trost, Part 1"] },
+                    { name: "Season 2", episodes: ["Beast Titan", "I'm Home", "Southwestward", "Soldier", "Historia"] }
+                ]
+            }
+        ];
+        // Popular Anime
+        const popular = [
+            {
+                image: "https://cdn.myanimelist.net/images/anime/10/47347.jpg",
+                title: "Attack on Titan",
+                desc: "Humanity fights for survival against man-eating giants known as Titans.",
+                longdesc: "Eren Yeager and his friends join the fight against the Titans after their city is destroyed. The anime is acclaimed for its dark themes, plot twists, and action sequences.",
+                episodes: ["To You, in 2000 Years: The Fall of Shiganshina, Part 1", "That Day: The Fall of Shiganshina, Part 2", "A Dim Light Amid Despair: Humanity's Comeback, Part 1", "The Night of the Closing Ceremony: Humanity's Comeback, Part 2", "First Battle: The Struggle for Trost, Part 1"]
+            },
+            {
+                image: "https://i.pinimg.com/1200x/e9/51/3d/e9513d8fce1ca4f5a51e6954dbbc7a99.jpg",
+                title: "My Hero Academia",
+                desc: "In a world where most people have superpowers, a boy without them is determined to become a hero.",
+                longdesc: "Izuku Midoriya, born without superpowers in a world where they are common, is granted a power by the world’s greatest hero and attends a prestigious hero academy. The anime is known for its inspiring story and dynamic fights.",
+                episodes: ["Izuku Midoriya: Origin", "What It Takes to Be a Hero", "Roaring Muscles", "Start Line", "What I Can Do for Now"]
+            },
+            {
+                image: "https://i.pinimg.com/736x/11/9a/ad/119aad3c7d98b9bf795ee7b2eb753791.jpg",
+                title: "One Piece",
+                desc: "Monkey D. Luffy sails with his crew to find the ultimate treasure, the One Piece, and become Pirate King.",
+                longdesc: "Luffy and his Straw Hat Pirates travel the Grand Line in search of the One Piece. The anime is famous for its adventure, humor, and emotional storytelling.",
+                episodes: ["I’m Luffy! The Man Who’s Gonna Be King of the Pirates!", "Enter the Great Swordsman! Pirate Hunter Roronoa Zoro!", "Morgan vs. Luffy! Who’s the Mysterious Pretty Girl?", "Luffy’s Past! Enter Red-Haired Shanks!", "Fear, Mysterious Power! Pirate Clown Captain Buggy!"]
+            },
+            {
+                image: "https://cdn.myanimelist.net/images/anime/13/17405.jpg",
+                title: "Naruto",
+                desc: "Naruto Uzumaki, a young ninja, seeks recognition and dreams of becoming the Hokage, the village leader.",
+                longdesc: "Naruto follows the journey of a young ninja ostracized by his village, as he strives to become Hokage and earn their respect. The anime is known for its memorable characters and epic battles.",
+                episodes: ["Enter: Naruto Uzumaki!", "My Name is Konohamaru!", "Sasuke and Sakura: Friends or Foes?", "Pass or Fail: Survival Test", "You Failed! Kakashi's Final Decision"]
+            },
+            {
+                image: "https://i.pinimg.com/736x/ed/a0/2e/eda02e653ca5f6b28c8f66217ab83837.jpg",
+                title: "Death Note",
+                desc: "A high school student discovers a supernatural notebook that allows him to kill anyone by writing their name.",
+                longdesc: "Light Yagami finds the Death Note and sets out to rid the world of evil, but is pursued by the genius detective L. The series is a psychological thriller with intense mind games.",
+                episodes: ["Rebirth", "Confrontation", "Dealings", "Pursuit", "Tactics"]
+            },
+            {
+                image: "https://i.pinimg.com/736x/c3/4e/d3/c34ed3ad1aa245215c4e2959cf2803f0.jpg",
+                title: "Demon Slayer",
+                desc: "Tanjiro Kamado becomes a demon slayer to avenge his family and cure his sister.",
+                longdesc: "Tanjiro Kamado and his sister Nezuko fight demons after their family is slaughtered. The anime is renowned for its animation and emotional storytelling.",
+                seasons: [
+                    { name: "Season 1", episodes: ["Cruelty", "Trainer Sakonji Urokodaki", "Sabito and Makomo", "Final Selection", "My Own Steel"] },
+                    { name: "Entertainment District", episodes: ["Sound Hashira Tengen Uzui", "Infiltrating the Entertainment District", "What Are You?", "Tonight", "Layered Memories"] }
+                ]
+            }
+        ];
+        return { trending, recently, popular };
+    }
+    // Modal logic
+    const animeModal = document.getElementById('anime-modal');
+    const closeAnimeModal = document.getElementById('close-anime-modal');
+    const modalAnimeImg = document.getElementById('modal-anime-img');
+    const modalAnimeTitle = document.getElementById('modal-anime-title');
+    const modalAnimeDesc = document.getElementById('modal-anime-desc');
+    // Helper to open modal with anime info
+    function openAnimeModal(anime) {
+        modalAnimeImg.src = anime.image;
+        modalAnimeTitle.textContent = anime.title;
+        modalAnimeDesc.textContent = anime.desc;
+        document.getElementById('modal-anime-longdesc').textContent = anime.longdesc || '';
+        // Seasons
+        const seasonList = document.getElementById('modal-anime-season-list');
+        seasonList.innerHTML = '';
+        if (anime.seasons && anime.seasons.length) {
+            anime.seasons.forEach(season => {
+                const seasonDiv = document.createElement('div');
+                seasonDiv.className = 'mb-2';
+                const seasonTitle = document.createElement('div');
+                seasonTitle.className = 'inline-block bg-sky-900 text-sky-200 px-3 py-1 rounded font-semibold mb-1';
+                seasonTitle.textContent = season.name;
+                seasonDiv.appendChild(seasonTitle);
+                const epWrap = document.createElement('div');
+                epWrap.className = 'flex flex-wrap gap-2 mt-1';
+                season.episodes.forEach(ep => {
+                    const epBox = document.createElement('span');
+                    epBox.className = 'inline-block bg-gray-700 text-gray-100 px-2 py-1 rounded text-xs';
+                    epBox.textContent = ep;
+                    epWrap.appendChild(epBox);
+                });
+                seasonDiv.appendChild(epWrap);
+                seasonList.appendChild(seasonDiv);
+            });
+        }
+        animeModal.classList.remove('hidden');
+    }
+    closeAnimeModal.addEventListener('click', () => animeModal.classList.add('hidden'));
+    animeModal.addEventListener('click', (e) => { if (e.target === animeModal) animeModal.classList.add('hidden'); });
+    // Attach click events to all anime items
+    window.addEventListener('DOMContentLoaded', () => {
+        const { trending, recently, popular } = getAnimeItems();
+        // Trending Now
+        document.querySelectorAll('main > div:nth-of-type(1) .grid > div').forEach((el, i) => {
+            el.addEventListener('click', () => openAnimeModal(trending[i]));
+        });
+        // Recently Added
+        document.querySelectorAll('main > div:nth-of-type(2) .grid > div').forEach((el, i) => {
+            el.addEventListener('click', () => openAnimeModal(recently[i]));
+        });
+        // Popular Anime
+        document.querySelectorAll('body > div > div.grid > div').forEach((el, i) => {
+            el.addEventListener('click', () => openAnimeModal(popular[i]));
+        });
+    });
+    let bannerIndex = 0;
+    const bannerSection = document.getElementById('banner-slideshow');
+    const bannerTitle = document.getElementById('banner-title');
+    const bannerDesc = document.getElementById('banner-desc');
+    const prevBtn = document.getElementById('banner-prev');
+    const nextBtn = document.getElementById('banner-next');
+    function showBanner(idx) {
+        const slide = bannerSlides[idx];
+        bannerSection.style.backgroundImage = `url('${slide.image}')`;
+        bannerTitle.textContent = slide.title;
+        bannerDesc.textContent = slide.desc;
+    }
+    function nextBanner() {
+        bannerIndex = (bannerIndex + 1) % bannerSlides.length;
+        showBanner(bannerIndex);
+    }
+    function prevBanner() {
+        bannerIndex = (bannerIndex - 1 + bannerSlides.length) % bannerSlides.length;
+        showBanner(bannerIndex);
+    }
+    // Auto slideshow
+    let bannerInterval = setInterval(nextBanner, 5000);
+    // Button events
+    nextBtn.addEventListener('click', () => { nextBanner(); resetInterval(); });
+    prevBtn.addEventListener('click', () => { prevBanner(); resetInterval(); });
+    function resetInterval() {
+        clearInterval(bannerInterval);
+        bannerInterval = setInterval(nextBanner, 5000);
+    }
+    // Init
+    showBanner(bannerIndex);
+    </script>
+    <p>© 2025 Aniflix. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
